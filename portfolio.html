@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhamad Arshad A — B.E ECE</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060608;
+  --surface: #0e0e12;
+  --card: #12121a;
+  --accent: #7c6af7;
+  --accent2: #00d4aa;
+  --gold: #f0c060;
+  --text: #ededf0;
+  --muted: #666672;
+  --border: #1e1e2a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Instrument Sans',sans-serif; overflow-x:hidden; cursor:none; }
+
+/* CURSOR */
+.cursor { width:8px; height:8px; background:var(--accent); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; mix-blend-mode:difference; }
+.cursor-ring { width:32px; height:32px; border:1.5px solid var(--accent); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transition:all 0.12s ease; mix-blend-mode:difference; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.1rem 4rem;
+  background:rgba(6,6,8,0.88); backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; letter-spacing:0.04em; }
+.nav-logo span { color:var(--accent); }
+.nav-links { display:flex; gap:1.8rem; list-style:none; }
+.nav-links a { text-decoration:none; color:var(--muted); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s; }
+.nav-links a:hover { color:var(--accent); }
+.nav-cta { padding:0.45rem 1.2rem; background:var(--accent); color:#fff; border:none; border-radius:6px; font-family:'Syne',sans-serif; font-size:0.78rem; font-weight:700; cursor:none; transition:all 0.2s; text-decoration:none; }
+.nav-cta:hover { background:#9580ff; }
+
+/* HERO */
+.hero { min-height:100vh; display:flex; align-items:center; padding:8rem 4rem 4rem; position:relative; overflow:hidden; }
+.hero-glow { position:absolute; top:-20%; left:-10%; width:60%; height:80%; background:radial-gradient(ellipse,rgba(124,106,247,0.08) 0%,transparent 70%); z-index:0; }
+.hero-glow2 { position:absolute; bottom:-10%; right:-5%; width:50%; height:60%; background:radial-gradient(ellipse,rgba(0,212,170,0.06) 0%,transparent 70%); z-index:0; }
+
+.hero-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:4rem; align-items:center; width:100%; position:relative; z-index:1; }
+.hero-eyebrow { display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; }
+.hero-eyebrow-line { width:28px; height:1.5px; background:var(--accent); }
+.hero-eyebrow span { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); }
+.hero-name { font-family:'Syne',sans-serif; font-size:clamp(3rem,5.5vw,5rem); font-weight:800; line-height:1.02; letter-spacing:-0.04em; }
+.hero-name .highlight { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-role { margin-top:1rem; font-size:1rem; color:var(--muted); font-weight:300; font-style:italic; line-height:1.5; }
+.hero-desc { margin-top:1.2rem; font-size:0.92rem; color:#aaa; line-height:1.9; max-width:460px; font-weight:300; }
+.hero-stats { display:flex; gap:2.5rem; margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--border); }
+.stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.stat-label { font-size:0.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.15rem; }
+.hero-btns { display:flex; gap:1rem; margin-top:2rem; }
+.btn-primary { padding:0.8rem 1.8rem; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:none; font-family:'Syne',sans-serif; font-size:0.82rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:all 0.2s; }
+.btn-primary:hover { background:#9580ff; transform:translateY(-2px); }
+.btn-ghost { padding:0.8rem 1.8rem; background:transparent; color:var(--text); border:1px solid var(--border); border-radius:8px; cursor:none; font-family:'Syne',sans-serif; font-size:0.82rem; font-weight:600; text-decoration:none; transition:all 0.2s; }
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+/* Profile Card */
+.profile-card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; }
+.pc-top { background:linear-gradient(135deg,#0a0a18,#12122a); padding:2rem; display:flex; flex-direction:column; align-items:center; gap:1rem; border-bottom:1px solid var(--border); }
+.pc-avatar { width:86px; height:86px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:#fff; }
+.pc-name { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; text-align:center; }
+.pc-title { font-size:0.78rem; color:var(--accent2); text-align:center; }
+.pc-body { padding:1.5rem; display:flex; flex-direction:column; gap:0.7rem; }
+.pc-row { display:flex; align-items:center; gap:0.75rem; font-size:0.8rem; color:#aaa; }
+.pc-icon { width:30px; height:30px; background:var(--surface); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.8rem; flex-shrink:0; border:1px solid var(--border); }
+.pc-badge { margin-top:0.5rem; background:rgba(240,192,96,0.1); border:1px solid rgba(240,192,96,0.2); border-radius:10px; padding:0.75rem 1rem; display:flex; align-items:center; gap:0.75rem; }
+.pc-badge-icon { font-size:1.4rem; }
+.pc-badge-title { font-size:0.78rem; color:var(--gold); font-weight:500; }
+.pc-badge-sub { font-size:0.68rem; color:var(--muted); }
+.avail-dot { width:8px; height:8px; background:var(--accent2); border-radius:50%; display:inline-block; margin-right:0.4rem; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+/* SECTIONS */
+section { padding:6rem 4rem; }
+.section-tag { font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem; }
+.section-title { font-family:'Syne',sans-serif; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; letter-spacing:-0.02em; }
+.section-header-row { display:flex; align-items:baseline; gap:1.2rem; margin-bottom:3rem; }
+.section-num { font-family:'Syne',sans-serif; font-size:0.65rem; color:var(--accent); font-weight:700; letter-spacing:0.2em; }
+.section-line { flex:1; height:1px; background:var(--border); margin-left:1rem; }
+
+/* ABOUT */
+.about-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:5rem; align-items:start; margin-top:3rem; }
+.about-img { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+.about-img h4 { font-family:'Syne',sans-serif; font-size:0.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; }
+.info-row { display:flex; justify-content:space-between; padding:0.6rem 0; border-bottom:1px solid var(--border); font-size:0.82rem; }
+.info-row:last-child { border-bottom:none; }
+.info-label { color:var(--muted); }
+.info-value { color:var(--text); font-weight:500; text-align:right; }
+.about-text p { color:#aaa; line-height:1.9; font-weight:300; margin-bottom:1rem; font-size:0.92rem; }
+.skills-wrap { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem; }
+.skill-pill { padding:0.3rem 0.9rem; border:1px solid var(--border); border-radius:100px; font-size:0.75rem; color:var(--muted); font-family:'Syne',sans-serif; font-weight:600; transition:all 0.2s; letter-spacing:0.04em; }
+.skill-pill:hover { border-color:var(--accent); color:var(--accent); }
+
+/* EXPERIENCE */
+.exp-section { background:var(--surface); }
+.exp-list { display:flex; flex-direction:column; gap:1rem; }
+.exp-item { background:var(--card); border:1px solid var(--border); border-radius:14px; display:grid; grid-template-columns:220px 1fr; overflow:hidden; transition:border-color 0.3s; }
+.exp-item:hover { border-color:var(--accent); }
+.exp-left { padding:1.5rem; background:var(--surface); border-right:1px solid var(--border); }
+.exp-org { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:800; }
+.exp-period { font-size:0.72rem; color:var(--muted); margin-top:0.3rem; line-height:1.5; }
+.exp-badge { display:inline-block; margin-top:0.8rem; font-size:0.62rem; padding:0.2rem 0.6rem; border-radius:100px; font-family:'Syne',sans-serif; font-weight:700; letter-spacing:0.06em; }
+.badge-active { background:rgba(0,212,170,0.12); color:var(--accent2); border:1px solid rgba(0,212,170,0.25); }
+.badge-done { background:rgba(124,106,247,0.12); color:var(--accent); border:1px solid rgba(124,106,247,0.25); }
+.exp-right { padding:1.5rem; }
+.exp-role { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; margin-bottom:0.75rem; }
+.exp-tasks { list-style:none; display:flex; flex-direction:column; gap:0.4rem; }
+.exp-tasks li { font-size:0.8rem; color:#aaa; display:flex; gap:0.5rem; line-height:1.5; }
+.exp-tasks li::before { content:'→'; color:var(--accent); flex-shrink:0; }
+
+/* PROJECTS */
+.projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.proj-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.5rem; cursor:none; transition:all 0.3s; position:relative; overflow:hidden; }
+.proj-card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform:scaleX(0); transition:transform 0.3s; transform-origin:left; }
+.proj-card:hover::after { transform:scaleX(1); }
+.proj-card:hover { border-color:#2a2a3a; transform:translateY(-5px); }
+.proj-num { font-family:'Syne',sans-serif; font-size:0.62rem; color:var(--accent); font-weight:700; letter-spacing:0.15em; margin-bottom:1rem; }
+.proj-icon { font-size:1.8rem; margin-bottom:1rem; }
+.proj-name { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; margin-bottom:0.5rem; }
+.proj-desc { font-size:0.78rem; color:#888; line-height:1.65; font-weight:300; }
+.proj-stack { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1.2rem; }
+.stack-tag { font-size:0.65rem; padding:0.18rem 0.6rem; background:var(--surface); border:1px solid var(--border); border-radius:4px; color:var(--muted); font-family:'Syne',sans-serif; font-weight:700; letter-spacing:0.05em; }
+.proj-domain { position:absolute; top:1.2rem; right:1.2rem; font-size:0.6rem; padding:0.18rem 0.55rem; border-radius:4px; font-family:'Syne',sans-serif; font-weight:700; letter-spacing:0.08em; }
+.d-python { background:rgba(0,212,170,0.1); color:var(--accent2); border:1px solid rgba(0,212,170,0.2); }
+.d-web { background:rgba(124,106,247,0.1); color:var(--accent); border:1px solid rgba(124,106,247,0.2); }
+.d-iot { background:rgba(240,192,96,0.1); color:var(--gold); border:1px solid rgba(240,192,96,0.2); }
+.d-ai { background:rgba(255,100,100,0.1); color:#ff8080; border:1px solid rgba(255,100,100,0.2); }
+
+/* CERTIFICATES */
+.certs-section { background:var(--surface); }
+.cert-categories { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.cert-cat-btn { padding:0.35rem 1rem; border:1px solid var(--border); background:transparent; color:var(--muted); border-radius:100px; cursor:pointer; font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700; transition:all 0.2s; letter-spacing:0.05em; }
+.cert-cat-btn.active, .cert-cat-btn:hover { border-color:var(--accent); color:var(--accent); background:rgba(124,106,247,0.08); }
+.certs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.cert-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.5rem; cursor:pointer; transition:all 0.3s; display:flex; flex-direction:column; gap:0.8rem; }
+.cert-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.cert-org { font-size:0.68rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.12em; font-family:'Syne',sans-serif; font-weight:700; }
+.cert-name { font-family:'Syne',sans-serif; font-size:0.88rem; font-weight:700; line-height:1.4; }
+.cert-date { font-size:0.72rem; color:var(--muted); }
+.cert-footer { display:flex; justify-content:space-between; align-items:center; margin-top:0.3rem; }
+.cert-view { font-size:0.7rem; color:var(--accent); font-family:'Syne',sans-serif; font-weight:700; }
+.cert-type { font-size:0.62rem; padding:0.18rem 0.6rem; border-radius:100px; font-family:'Syne',sans-serif; font-weight:700; }
+.ct-intern { background:rgba(0,212,170,0.1); color:var(--accent2); border:1px solid rgba(0,212,170,0.2); }
+.ct-course { background:rgba(124,106,247,0.1); color:var(--accent); border:1px solid rgba(124,106,247,0.2); }
+.ct-achieve { background:rgba(240,192,96,0.1); color:var(--gold); border:1px solid rgba(240,192,96,0.2); }
+
+/* CERT MODAL */
+.cert-modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); backdrop-filter:blur(16px); z-index:500; align-items:center; justify-content:center; }
+.cert-modal-overlay.open { display:flex; animation:fadeIn 0.25s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.cert-modal { background:var(--card); border:1px solid var(--border); border-radius:20px; width:560px; max-width:92vw; max-height:88vh; overflow-y:auto; }
+.cert-modal-header { padding:1.5rem 1.8rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.cert-modal-header h3 { font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; }
+.cert-modal-close { width:34px; height:34px; background:var(--surface); border:1px solid var(--border); border-radius:50%; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.9rem; transition:all 0.2s; }
+.cert-modal-close:hover { border-color:var(--accent); color:var(--accent); }
+.cert-modal-body { padding:1.8rem; }
+.cert-preview { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2.5rem 2rem; text-align:center; margin-bottom:1.5rem; }
+.cert-preview-org { font-size:0.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.15em; font-family:'Syne',sans-serif; font-weight:700; margin-bottom:1rem; }
+.cert-preview-title { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:800; margin-bottom:0.75rem; line-height:1.3; }
+.cert-preview-name { font-size:1rem; color:var(--accent2); font-style:italic; margin-bottom:0.5rem; }
+.cert-preview-sub { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+.cert-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+.cert-detail-item { background:var(--surface); border-radius:8px; padding:0.75rem 1rem; }
+.cert-detail-label { font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.3rem; }
+.cert-detail-value { font-size:0.85rem; color:var(--text); font-weight:500; }
+
+/* CONTACT */
+.contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; align-items:start; }
+.contact-title { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; margin-bottom:0.75rem; }
+.contact-desc { color:#888; line-height:1.8; font-weight:300; font-size:0.88rem; }
+.contact-links { margin-top:2rem; display:flex; flex-direction:column; gap:0.75rem; }
+.contact-link { display:flex; align-items:center; gap:1rem; padding:0.85rem 1.1rem; background:var(--card); border:1px solid var(--border); border-radius:10px; text-decoration:none; transition:all 0.2s; }
+.contact-link:hover { border-color:var(--accent); transform:translateX(4px); }
+.cl-icon { width:32px; height:32px; background:rgba(124,106,247,0.1); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.85rem; border:1px solid var(--border); }
+.cl-label { font-size:0.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; }
+.cl-value { font-size:0.82rem; color:var(--text); font-weight:500; }
+.contact-form { display:flex; flex-direction:column; gap:1rem; }
+.form-field { display:flex; flex-direction:column; gap:0.35rem; }
+.form-field label { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-family:'Syne',sans-serif; font-weight:700; }
+.form-field input, .form-field textarea { padding:0.75rem 1rem; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); font-family:'Instrument Sans',sans-serif; font-size:0.88rem; outline:none; resize:none; transition:border-color 0.2s; }
+.form-field input:focus, .form-field textarea:focus { border-color:var(--accent); }
+
+footer { padding:2rem 4rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--muted); }
+footer span { color:var(--accent2); }
+
+/* Animations */
+.reveal { opacity:0; transform:translateY(35px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay1 { transition-delay:0.1s; }
+.delay2 { transition-delay:0.2s; }
+.delay3 { transition-delay:0.3s; }
+
+/* Responsive */
+@media (max-width:1100px) { .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; } .hero-right,.pc-card { display:none; } .projects-grid,.certs-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:768px) { nav { padding:1rem 1.5rem; } .nav-links { display:none; } section { padding:4rem 1.5rem; } .hero { padding:6rem 1.5rem 3rem; } .projects-grid,.certs-grid { grid-template-columns:1fr; } .exp-item { grid-template-columns:1fr; } .exp-left { border-right:none; border-bottom:1px solid var(--border); } }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">M.<span>Arshad</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:mdarshad3006@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><span>ECE Engineer · Excel Engineering College · Erode</span></div>
+      <h1 class="hero-name">Muhamad<br><span class="highlight">Arshad A</span></h1>
+      <p class="hero-role">Embedded Systems & Software Developer · State Level Football Player ⚽</p>
+      <p class="hero-desc">B.E Electronics & Communication Engineering student passionate about Embedded Systems, IoT, and Software Development. Currently building real-world projects and gaining industry experience through multiple internships.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Internships</div></div>
+        <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Projects</div></div>
+        <div class="stat"><div class="stat-num">16+</div><div class="stat-label">Certificates</div></div>
+        <div class="stat"><div class="stat-num">3rd</div><div class="stat-label">Year B.E</div></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-ghost">Contact Me</a>
+      </div>
+    </div>
+    <div class="reveal delay2">
+      <div class="profile-card">
+        <div class="pc-top">
+          <div class="pc-avatar">MA</div>
+          <div>
+            <div class="pc-name">Muhamad Arshad A</div>
+            <div class="pc-title"><span class="avail-dot"></span>Open to Opportunities</div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-row"><div class="pc-icon">🎓</div>B.E ECE · 3rd Year · Excel Engineering College</div>
+          <div class="pc-row"><div class="pc-icon">📍</div>Erode, Tamil Nadu, India</div>
+          <div class="pc-row"><div class="pc-icon">📧</div>mdarshad3006@gmail.com</div>
+          <div class="pc-row"><div class="pc-icon">💻</div>github.com/mdarshad-20</div>
+          <div class="pc-row"><div class="pc-icon">🔗</div>linkedin.com/in/muhamad-arshad-a</div>
+          <div class="pc-badge">
+            <div class="pc-badge-icon">⚽</div>
+            <div><div class="pc-badge-title">State Level Football Player</div><div class="pc-badge-sub">Also passionate about Cricket</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal"><p class="section-tag">Who I Am</p><h2 class="section-title">About Me</h2></div>
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <h4>Personal Info</h4>
+      <div class="info-row"><span class="info-label">Full Name</span><span class="info-value">Muhamad Arshad A</span></div>
+      <div class="info-row"><span class="info-label">Department</span><span class="info-value">ECE</span></div>
+      <div class="info-row"><span class="info-label">College</span><span class="info-value">Excel Engineering College</span></div>
+      <div class="info-row"><span class="info-label">Year</span><span class="info-value">3rd Year B.E</span></div>
+      <div class="info-row"><span class="info-label">Location</span><span class="info-value">Erode, Tamil Nadu</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-value">mdarshad3006@gmail.com</span></div>
+      <div class="info-row"><span class="info-label">Sports</span><span class="info-value">⚽ Football (State Level) · Cricket</span></div>
+      <div class="info-row"><span class="info-label">Goal</span><span class="info-value">Software Developer</span></div>
+    </div>
+    <div class="reveal delay1">
+      <p class="about-text" style="color:#aaa;line-height:1.9;font-weight:300;margin-bottom:1rem;font-size:0.92rem;">I'm a passionate 3rd year B.E ECE student at Excel Engineering College, Erode, deeply interested in Embedded Systems, IoT, and Software Development. I enjoy building things that solve real problems — from smart attendance systems using face recognition to real-time bus tracking for my college.</p>
+      <p class="about-text" style="color:#aaa;line-height:1.9;font-weight:300;margin-bottom:1rem;font-size:0.92rem;">Beyond academics, I'm a State Level Football player which has taught me teamwork, discipline, and perseverance — qualities I bring into every project I work on. I have completed multiple internships and earned 16+ certifications from platforms like MathWorks, Great Learning, and L&T EduTech.</p>
+      <p class="about-text" style="color:#aaa;line-height:1.9;font-weight:300;margin-bottom:1rem;font-size:0.92rem;">I qualified all 3 levels of the ISTE National Srinivasa Ramanujan Mathematical Competition 2024 — Chapter, State, and National levels — which reflects my strong analytical and problem-solving skills.</p>
+      <div class="skills-wrap">
+        <span class="skill-pill">Embedded C</span><span class="skill-pill">Arduino</span><span class="skill-pill">IoT</span>
+        <span class="skill-pill">Python</span><span class="skill-pill">HTML & CSS</span><span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">MATLAB</span><span class="skill-pill">Face Recognition</span><span class="skill-pill">Git & GitHub</span>
+        <span class="skill-pill">Wireless Comms</span><span class="skill-pill">Deep Learning</span><span class="skill-pill">Data Science</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="reveal"><p class="section-tag">Work Experience</p><h2 class="section-title">Internships</h2></div>
+  <div style="height:2.5rem"></div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-org">CodeAlpha</div>
+        <div class="exp-period">Mar – Apr 2026<br>Python Domain<br>ID: CA/DF1/34687</div>
+        <span class="exp-badge badge-active">Active</span>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Python Programming Intern</div>
+        <ul class="exp-tasks">
+          <li>Built Hangman Game using random module, loops, and string operations</li>
+          <li>Created Stock Portfolio Tracker with CSV export and dictionary-based pricing</li>
+          <li>Developed Task Automation scripts using os, shutil, and regex modules</li>
+          <li>Built a Rule-Based Chatbot independently using if-elif logic and loops</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-org">CodeAlpha</div>
+        <div class="exp-period">Mar – Apr 2026<br>IoT Domain<br>ID: CA/DF1/37139</div>
+        <span class="exp-badge badge-active">Active</span>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">IoT Intern</div>
+        <ul class="exp-tasks">
+          <li>Wrote research report on IoT-based Attendance & Mentor Notification System</li>
+          <li>Simulated sensor-based attendance using Tinkercad with Arduino and LED indicators</li>
+          <li>Prepared case study on IoT & AI integration for smart educational institutions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-org">CodeAlpha</div>
+        <div class="exp-period">Mar – Apr 2026<br>Frontend Domain<br>ID: CA/DF1/37142</div>
+        <span class="exp-badge badge-active">Active</span>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Frontend Development Intern</div>
+        <ul class="exp-tasks">
+          <li>Designed responsive Image Gallery with lightbox, filters, and custom photo upload</li>
+          <li>Built functional Calculator app with keyboard support in HTML, CSS, and JavaScript</li>
+          <li>Developed personal portfolio site with scroll animations and responsive layout</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-org">Enthutech</div>
+        <div class="exp-period">Dec 11 – 24, 2025<br>IoT Training<br>ECE Dept, Excel</div>
+        <span class="exp-badge badge-done">Completed</span>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">IoT Offline Internship Trainee</div>
+        <ul class="exp-tasks">
+          <li>Completed 2-week hands-on offline IoT training at Excel Engineering College</li>
+          <li>Worked on sensor integration, microcontroller programming, and IoT project development</li>
+          <li>Gained practical experience in device communication and embedded systems with IoT</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal"><p class="section-tag">What I Built</p><h2 class="section-title">Projects</h2></div>
+  <div style="height:2.5rem"></div>
+  <div class="projects-grid">
+
+    <div class="proj-card reveal">
+      <span class="proj-domain d-ai">AI + IoT</span>
+      <div class="proj-num">01 / 09</div>
+      <div class="proj-icon">🎭</div>
+      <div class="proj-name">Smart Attendance System</div>
+      <div class="proj-desc">Face recognition-based attendance system with real-time mentor notification when a student is absent. Uses AI for face detection and IoT for automated alerts.</div>
+      <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">OpenCV</span><span class="stack-tag">Face Recognition</span><span class="stack-tag">IoT</span><span class="stack-tag">SMTP</span></div>
+    </div>
+
+    <div class="proj-card reveal delay1">
+      <span class="proj-domain d-iot">IoT · GPS</span>
+      <div class="proj-num">02 / 09</div>
+      <div class="proj-icon">🚌</div>
+      <div class="proj-name">Real-Time Bus Tracking System</div>
+      <div class="proj-desc">Real-time GPS-based bus tracking system for college buses. Students and parents can track live bus location, estimated arrival time, and receive notifications.</div>
+      <div class="proj-stack"><span class="stack-tag">GPS Module</span><span class="stack-tag">IoT</span><span class="stack-tag">Python</span><span class="stack-tag">Web</span></div>
+    </div>
+
+    <div class="proj-card reveal delay2">
+      <span class="proj-domain d-iot">IoT · Arduino</span>
+      <div class="proj-num">03 / 09</div>
+      <div class="proj-icon">📡</div>
+      <div class="proj-name">IoT Attendance Simulation</div>
+      <div class="proj-desc">Sensor-based attendance system simulated in Tinkercad with RFID scan detection, LED indicators for present/absent status, and buzzer alert for absentees.</div>
+      <div class="proj-stack"><span class="stack-tag">Arduino</span><span class="stack-tag">Tinkercad</span><span class="stack-tag">C++</span><span class="stack-tag">Sensors</span></div>
+    </div>
+
+    <div class="proj-card reveal">
+      <span class="proj-domain d-web">Frontend</span>
+      <div class="proj-num">04 / 09</div>
+      <div class="proj-icon">🖼️</div>
+      <div class="proj-name">Image Gallery App</div>
+      <div class="proj-desc">Responsive photo gallery with lightbox, category filters, custom image upload, drag & drop support, and multiple layout views.</div>
+      <div class="proj-stack"><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span></div>
+    </div>
+
+    <div class="proj-card reveal delay1">
+      <span class="proj-domain d-web">Frontend</span>
+      <div class="proj-num">05 / 09</div>
+      <div class="proj-icon">🧮</div>
+      <div class="proj-name">Calculator App</div>
+      <div class="proj-desc">Fully functional calculator with all arithmetic operations, keyboard support, expression history display, and clean dark UI design.</div>
+      <div class="proj-stack"><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span></div>
+    </div>
+
+    <div class="proj-card reveal delay2">
+      <span class="proj-domain d-python">Python</span>
+      <div class="proj-num">06 / 09</div>
+      <div class="proj-icon">🎮</div>
+      <div class="proj-name">Hangman Game</div>
+      <div class="proj-desc">Text-based Hangman game with random word selection, 6 guess attempts, letter tracking, and clear terminal UI with win/lose detection.</div>
+      <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">CLI</span></div>
+    </div>
+
+    <div class="proj-card reveal">
+      <span class="proj-domain d-python">Python</span>
+      <div class="proj-num">07 / 09</div>
+      <div class="proj-icon">📈</div>
+      <div class="proj-name">Stock Portfolio Tracker</div>
+      <div class="proj-desc">Tracks investment portfolio using dictionary-based stock prices, calculates total investment value, and exports results to CSV file.</div>
+      <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">CSV</span><span class="stack-tag">Dictionary</span></div>
+    </div>
+
+    <div class="proj-card reveal delay1">
+      <span class="proj-domain d-python">Python</span>
+      <div class="proj-num">08 / 09</div>
+      <div class="proj-icon">⚙️</div>
+      <div class="proj-name">Task Automation Scripts</div>
+      <div class="proj-desc">3 automation scripts: file organizer with os/shutil, email extractor using regex, and webpage title scraper using requests library.</div>
+      <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">Regex</span><span class="stack-tag">Scraping</span></div>
+    </div>
+
+    <div class="proj-card reveal delay2">
+      <span class="proj-domain d-python">Python · AI</span>
+      <div class="proj-num">09 / 09</div>
+      <div class="proj-icon">🤖</div>
+      <div class="proj-name">Rule-Based Chatbot</div>
+      <div class="proj-desc">Conversational chatbot built independently using if-elif logic, responding to greetings, queries, and farewells with predefined intelligent replies.</div>
+      <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">NLP</span><span class="stack-tag">CLI</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="certs-section">
+  <div class="reveal"><p class="section-tag">Credentials</p><h2 class="section-title">Certificates & Achievements</h2></div>
+  <div style="height:2rem"></div>
+  <div class="cert-categories reveal">
+    <button class="cert-cat-btn active" onclick="filterCerts('all',this)">All (16)</button>
+    <button class="cert-cat-btn" onclick="filterCerts('intern',this)">Internships</button>
+    <button class="cert-cat-btn" onclick="filterCerts('matlab',this)">MathWorks</button>
+    <button class="cert-cat-btn" onclick="filterCerts('course',this)">Courses</button>
+    <button class="cert-cat-btn" onclick="filterCerts('achieve',this)">Achievements</button>
+  </div>
+  <div class="certs-grid" id="certs-grid"></div>
+</section>
+
+<!-- CERT MODAL -->
+<div class="cert-modal-overlay" id="cert-modal">
+  <div class="cert-modal">
+    <div class="cert-modal-header">
+      <h3 id="modal-title">Certificate Details</h3>
+      <button class="cert-modal-close" onclick="closeCertModal()">✕</button>
+    </div>
+    <div class="cert-modal-body">
+      <div class="cert-preview">
+        <div class="cert-preview-org" id="modal-org"></div>
+        <div class="cert-preview-title" id="modal-cert-title"></div>
+        <div class="cert-preview-name">Muhamad Arshad A</div>
+        <div class="cert-preview-sub" id="modal-sub"></div>
+      </div>
+      <div class="cert-detail-grid" id="modal-details"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal"><p class="section-tag">Let's Connect</p><h2 class="section-title">Get In Touch</h2></div>
+  <div style="height:2.5rem"></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-title">Open to internships, projects & opportunities</div>
+      <p class="contact-desc">3rd year ECE student from Excel Engineering College, Erode. Always excited to collaborate on innovative projects in Embedded Systems, IoT, and Software Development!</p>
+      <div class="contact-links">
+        <a href="mailto:mdarshad3006@gmail.com" class="contact-link"><div class="cl-icon">📧</div><div><div class="cl-label">Email</div><div class="cl-value">mdarshad3006@gmail.com</div></div></a>
+        <a href="https://www.linkedin.com/in/muhamad-arshad-a-27abb132b" target="_blank" class="contact-link"><div class="cl-icon">💼</div><div><div class="cl-label">LinkedIn</div><div class="cl-value">Muhamad Arshad A</div></div></a>
+        <a href="https://github.com/mdarshad-20" target="_blank" class="contact-link"><div class="cl-icon">💻</div><div><div class="cl-label">GitHub</div><div class="cl-value">github.com/mdarshad-20</div></div></a>
+        <a href="#" class="contact-link"><div class="cl-icon">📍</div><div><div class="cl-label">Location</div><div class="cl-value">Erode, Tamil Nadu, India</div></div></a>
+      </div>
+    </div>
+    <form class="contact-form reveal delay1" onsubmit="handleSubmit(event)">
+      <div class="form-field"><label>Your Name</label><input type="text" placeholder="John Doe" required></div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="john@example.com" required></div>
+      <div class="form-field"><label>Message</label><textarea rows="4" placeholder="Let's work together..." required></textarea></div>
+      <button type="submit" class="btn-primary" style="width:fit-content;border:none;cursor:none;">Send Message ↗</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Muhamad Arshad A · B.E ECE, Excel Engineering College, Erode</span>
+  <span>Built with HTML, CSS & <span>JavaScript</span></span>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx-4+'px';cursor.style.top=my-4+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.proj-card,.cert-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';ring.style.transform='scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='scale(1)';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Certificates data
+const certs = [
+  {id:1,org:'CodeAlpha',name:'Python Programming Internship',sub:'Offer Letter · Student ID: CA/DF1/34687',date:'12th March 2026',type:'intern',cat:'intern',details:[{l:'Duration',v:'Mar 20 – Apr 20, 2026'},{l:'Domain',v:'Python Programming'},{l:'Student ID',v:'CA/DF1/34687'},{l:'Issued By',v:'Swati Srivastava, CEO'}]},
+  {id:2,org:'CodeAlpha',name:'IoT Internship',sub:'Offer Letter · Student ID: CA/DF1/37139',date:'16th March 2026',type:'intern',cat:'intern',details:[{l:'Duration',v:'Mar 20 – Apr 20, 2026'},{l:'Domain',v:'Internet of Things'},{l:'Student ID',v:'CA/DF1/37139'},{l:'Issued By',v:'Swati Srivastava, CEO'}]},
+  {id:3,org:'CodeAlpha',name:'Frontend Development Internship',sub:'Offer Letter · Student ID: CA/DF1/37142',date:'16th March 2026',type:'intern',cat:'intern',details:[{l:'Duration',v:'Mar 20 – Apr 20, 2026'},{l:'Domain',v:'Frontend Development'},{l:'Student ID',v:'CA/DF1/37142'},{l:'Issued By',v:'Swati Srivastava, CEO'}]},
+  {id:4,org:'Enthutech',name:'IoT Offline Internship Training',sub:'2-week offline training · ECE Dept, Excel Engineering College',date:'Dec 11–24, 2025',type:'intern',cat:'intern',details:[{l:'Duration',v:'Dec 11 – Dec 24, 2025'},{l:'Mode',v:'Offline'},{l:'Department',v:'ECE, Excel Engineering College'},{l:'Issued By',v:'Moorthi Kanagaraj, Founder'}]},
+  {id:5,org:'L&T EduTech',name:'Embedded Systems Comprehension',sub:'6 courses · 35 learning hours · CID: LTE/EI/1000',date:'2025',type:'course',cat:'course',details:[{l:'Courses',v:'6 Courses'},{l:'Hours',v:'35 Learning Hours'},{l:'ID',v:'LTE/EI/1000'},{l:'Platform',v:'LearnKonnect'}]},
+  {id:6,org:'MathWorks',name:'Signal Segmentation with Deep Learning',sub:'100% self-paced training course completion',date:'20 March 2026',type:'matlab',cat:'matlab',details:[{l:'Score',v:'100% Completed'},{l:'Date',v:'20 March 2026'},{l:'Platform',v:'MathWorks Training'},{l:'Type',v:'Self-Paced'}]},
+  {id:7,org:'MathWorks',name:'MATLAB Coder Onramp',sub:'100% self-paced training course completion',date:'8 November 2024',type:'matlab',cat:'matlab',details:[{l:'Score',v:'100% Completed'},{l:'Date',v:'8 November 2024'},{l:'Platform',v:'MathWorks Training'},{l:'Type',v:'Self-Paced'}]},
+  {id:8,org:'MathWorks',name:'Import Data from Multiple Files',sub:'100% self-paced training course completion',date:'9 November 2024',type:'matlab',cat:'matlab',details:[{l:'Score',v:'100% Completed'},{l:'Date',v:'9 November 2024'},{l:'Platform',v:'MathWorks Training'},{l:'Type',v:'Self-Paced'}]},
+  {id:9,org:'MathWorks',name:'Wireless Communications Onramp',sub:'100% self-paced training course completion',date:'22 October 2024',type:'matlab',cat:'matlab',details:[{l:'Score',v:'100% Completed'},{l:'Date',v:'22 October 2024'},{l:'Platform',v:'MathWorks Training'},{l:'Type',v:'Self-Paced'}]},
+  {id:10,org:'MathWorks',name:'Find and Extract Subsets of Data',sub:'100% self-paced training course completion',date:'17 October 2024',type:'matlab',cat:'matlab',details:[{l:'Score',v:'100% Completed'},{l:'Date',v:'17 October 2024'},{l:'Platform',v:'MathWorks Training'},{l:'Type',v:'Self-Paced'}]},
+  {id:11,org:'MathWorks',name:'Calculations with Vectors and Matrices',sub:'100% self-paced training course completion',date:'16 October 2024',type:'matlab',cat:'matlab',details:[{l:'Score',v:'100% Completed'},{l:'Date',v:'16 October 2024'},{l:'Platform',v:'MathWorks Training'},{l:'Type',v:'Self-Paced'}]},
+  {id:12,org:'MATLAB EXPO 2024',name:'Engineering at Full Throttle: Motorcycle Swingarm Optimization',sub:'Successfully completed MATLAB EXPO 2024 session',date:'November 13–14, 2024',type:'matlab',cat:'matlab',details:[{l:'Event',v:'MATLAB EXPO 2024'},{l:'Date',v:'Nov 13–14, 2024'},{l:'Mode',v:'Online'},{l:'Issued By',v:'Richard Rovner, MathWorks'}]},
+  {id:13,org:'Great Learning',name:'IPL Auction Bidding using Data Science Part 2',sub:'Certificate of Completion · Free online course',date:'March 2024',type:'course',cat:'course',details:[{l:'Platform',v:'Great Learning Academy'},{l:'Date',v:'March 2024'},{l:'Verify',v:'mygreatlearning.com/certificate/NNNQLKIB'},{l:'Type',v:'Online Course'}]},
+  {id:14,org:'Great Learning',name:'QR Code in Python',sub:'Certificate of Completion · Free online course',date:'March 2024',type:'course',cat:'course',details:[{l:'Platform',v:'Great Learning Academy'},{l:'Date',v:'March 2024'},{l:'Verify',v:'mygreatlearning.com/certificate/VMEVKVIO'},{l:'Type',v:'Online Course'}]},
+  {id:15,org:'Excel Engineering College',name:'Excel Talent Test 2026 — Certificate of Merit',sub:'Scored 47/50 marks in online talent assessment',date:'11 January 2026',type:'achieve',cat:'achieve',details:[{l:'Score',v:'47 / 50'},{l:'Date',v:'11 January 2026'},{l:'Mode',v:'Online'},{l:'Type',v:'Certificate of Merit'}]},
+  {id:16,org:'ISTE — National Srinivasa Ramanujan Math Competition 2024',name:'Level 1 (Chapter), Level 2 (State), Level 3 (National)',sub:'Participated in all 3 levels — Chapter, State & National',date:'Oct–Nov 2024',type:'achieve',cat:'achieve',details:[{l:'Level 1',v:'Chapter Level · Oct 19–20, 2024'},{l:'Level 2',v:'State Level · Nov 9–10, 2024'},{l:'Level 3',v:'National Level · Nov 23–24, 2024'},{l:'Org',v:'ISTE Tamilnadu Section'}]},
+];
+
+const typeLabels = {intern:'Internship',matlab:'MathWorks',course:'Course',achieve:'Achievement'};
+const typeClasses = {intern:'ct-intern',matlab:'ct-course',course:'ct-course',achieve:'ct-achieve'};
+
+function buildCerts(filter) {
+  const grid = document.getElementById('certs-grid');
+  const filtered = filter==='all' ? certs : certs.filter(c=>c.cat===filter);
+  grid.innerHTML = filtered.map(c=>`
+    <div class="cert-card" onclick="openCertModal(${c.id})">
+      <div class="cert-org">${c.org}</div>
+      <div class="cert-name">${c.name}</div>
+      <div class="cert-date">${c.date}</div>
+      <div class="cert-footer">
+        <span class="cert-view">View Details →</span>
+        <span class="cert-type ${typeClasses[c.type]}">${typeLabels[c.type]}</span>
+      </div>
+    </div>`).join('');
+}
+
+function filterCerts(cat, btn) {
+  document.querySelectorAll('.cert-cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildCerts(cat);
+}
+
+function openCertModal(id) {
+  const c = certs.find(x=>x.id===id);
+  document.getElementById('modal-title').textContent = 'Certificate Details';
+  document.getElementById('modal-org').textContent = c.org;
+  document.getElementById('modal-cert-title').textContent = c.name;
+  document.getElementById('modal-sub').textContent = c.sub;
+  document.getElementById('modal-details').innerHTML = c.details.map(d=>`<div class="cert-detail-item"><div class="cert-detail-label">${d.l}</div><div class="cert-detail-value">${d.v}</div></div>`).join('');
+  document.getElementById('cert-modal').classList.add('open');
+}
+function closeCertModal() { document.getElementById('cert-modal').classList.remove('open'); }
+document.getElementById('cert-modal').addEventListener('click',e=>{if(e.target===document.getElementById('cert-modal'))closeCertModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertModal();});
+
+buildCerts('all');
+
+// Form
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn=e.target.querySelector('button');
+  btn.textContent='✓ Sent!';
+  btn.style.background='#00d4aa';
+  setTimeout(()=>{btn.textContent='Send Message ↗';btn.style.background='';e.target.reset();},3000);
+}
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.borderBottomColor=window.scrollY>50?'#2a2a3a':'#1e1e2a';
+});
+</script>
+</body>
+</html>
